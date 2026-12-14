@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-infinite-scroll: infinite-scroll 120s linear infinite;
+
+  @keyframes infinite-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
