@@ -18,16 +18,16 @@ function App() {
 
   return (
     <>
-      <div className="bg-slate-100 text-slate-700 h-screen w-full ">
-        <div className=" overflow-hidden py-6 mask-[linear-gradient(to_right,transparent,white_20%,white_80%,transparent)] ">
-          <div className="flex animate-infinite-scroll hover:[animation-play-state:paused]">
+      <div className="bg-slate-100 text-slate-700 h-screen w-full  flex justify-center flex-col">
+        <div className="w-full overflow-hidden py-6 mask-[linear-gradient(to_right,transparent,white_10%,white_90%,transparent)] ">
+          <div className="w-max flex animate-infinite-scroll lg:[animation-duration:40s] hover:[animation-play-state:paused] ">
             {[...quotes.slice(0, 15), ...quotes.slice(0, 15)].map((card, i) => (
               <div
-                key={card.id}
+                key={i}
                 aria-hidden={i >= quotes.length / 2}
                 className="pr-6"
               >
-                <div className="w-72 h-72 rounded-xl border border-gray-200 bg-white p-6 shadow-lg  flex justify-center flex-col">
+                <div className="w-72 h-72 rounded-xl border border-gray-200 bg-white p-6 shadow-lg  flex justify-center flex-col transition-transform hover:scale-[1.1]">
                   <h3 className="font-semibold text-slate-900">{card.quote}</h3>
                   <p className="mt-2 text-sm text-slate-600 text-right">
                     - {card.author}
@@ -42,16 +42,16 @@ function App() {
           Quotes Card
         </h1>
 
-        <div className=" overflow-hidden py-6 mask-[linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]">
-          <div className="flex animate-infinite-scroll hover:[animation-play-state:paused] [animation-direction:reverse]">
+        <div className="w-full overflow-hidden py-6 mask-[linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
+          <div className="w-max flex animate-infinite-scroll lg:[animation-duration:40s] hover:[animation-play-state:paused] [animation-direction:reverse]">
             {[...quotes.slice(15, 30), ...quotes.slice(15, 30)].map(
               (card, i) => (
                 <div
-                  key={card.id}
+                  key={i}
                   aria-hidden={i >= quotes.length / 2}
                   className="pr-6"
                 >
-                  <div className="w-72 h-72 rounded-xl border border-gray-200 bg-white p-6 shadow-lg  flex justify-center flex-col">
+                  <div className="w-72 h-72 rounded-xl border border-gray-200 bg-white p-6 shadow-lg  flex justify-center flex-col transition-transform hover:scale-[1.1]">
                     <h3 className="font-semibold text-slate-900">
                       {card.quote}
                     </h3>
